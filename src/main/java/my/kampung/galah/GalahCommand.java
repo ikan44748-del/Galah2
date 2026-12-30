@@ -24,6 +24,10 @@ public final class GalahCommand implements TabExecutor {
         }
         if (args.length == 0) return false;
         String sub = args[0].toLowerCase();
+        if (sub.equals("buildmap") && args.length > 1 && args[1].equalsIgnoreCase("end")) {
+            run(p, "buildend");
+            return true;
+        }
         if (ADMIN.contains(sub)) {
             run(p, sub);
             return true;
@@ -50,7 +54,8 @@ public final class GalahCommand implements TabExecutor {
             return;
         }
         switch (sub) {
-            case "buildmap" -> plugin.builder().build(p);
+            case "buildmap" -> plugin.builder().build(p, "kampung");
+            case "buildend" -> plugin.builder().build(p, "end");
             case "undomap" -> plugin.builder().undo(p);
             case "setlobby" -> {
                 if (!plugin.getConfig().isConfigurationSection("arena")) {
@@ -79,6 +84,7 @@ public final class GalahCommand implements TabExecutor {
             return all.filter(x -> x.startsWith(args[0].toLowerCase())).toList();
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("team")) return List.of("biru", "merah");
+        if (args.length == 2 && args[0].equalsIgnoreCase("buildmap")) return List.of("end");
         return List.of();
     }
 }

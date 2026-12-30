@@ -132,6 +132,7 @@ public final class GameListener implements Listener {
             case ADMIN -> {
                 String action = switch (slot) {
                     case 10 -> "buildmap";
+                    case 19 -> "buildend";
                     case 11 -> "undomap";
                     case 12 -> "setlobby";
                     case 14 -> "start";
@@ -175,6 +176,15 @@ public final class GameListener implements Listener {
     @EventHandler
     public void onFood(FoodLevelChangeEvent e) {
         if (e.getEntity() instanceof Player p && data(p) != null) e.setCancelled(true);
+    }
+
+    // Stops endermen and other mobs spawning on the court.
+    @EventHandler
+    public void onSpawn(org.bukkit.event.entity.CreatureSpawnEvent e) {
+        if (e.getSpawnReason() != org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.NATURAL) return;
+        if (!e.getLocation().getWorld().getName().equals(plugin.getConfig().getString("arena.world"))) return;
+        Arena a = Arena.load(plugin.getConfig());
+        if (a != null && a.inCourt(e.getLocation())) e.setCancelled(true);
     }
 
     @EventHandler

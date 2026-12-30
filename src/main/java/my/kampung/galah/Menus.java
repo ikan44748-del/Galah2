@@ -49,6 +49,7 @@ public final class Menus {
         i.setItem(14, Text.item(Material.LIME_DYE, "&aMula Perlawanan"));
         i.setItem(15, Text.item(Material.BARRIER, "&cHenti Perlawanan"));
         i.setItem(16, Text.item(Material.CLOCK, "&bPusingan Seterusnya"));
+        i.setItem(19, Text.item(Material.END_STONE, "&dBina Gelanggang The End"));
         p.openInventory(i);
     }
 }

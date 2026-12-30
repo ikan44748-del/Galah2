@@ -32,7 +32,7 @@ public final class CourtBuilder {
 
     public boolean busy() { return busy; }
 
-    public void build(Player admin) {
+    public void build(Player admin, String theme) {
         if (busy || plugin.game().running()) {
             admin.sendMessage(Text.c("&cTunggu sekejap, ada kerja atau perlawanan sedang berjalan."));
             return;
@@ -71,10 +71,11 @@ public final class CourtBuilder {
         }
 
         design();
+        if (theme.equalsIgnoreCase("end")) plan.replaceAll((i, data) -> endTheme(data));
         Map<Integer, BlockData> result = plan;
         BlockData air = Material.AIR.createBlockData();
         admin.teleport(new Location(w, ox + 30.5, oy + 1, oz + 2.5));
-        admin.sendMessage(Text.c("&eMembina gelanggang kampung..."));
+        admin.sendMessage(Text.c("&eMembina gelanggang..."));
         run(w, ox, oy, oz, i -> result.getOrDefault(i, air), () -> {
             saveArena(w, ox, oy, oz);
             admin.sendMessage(Text.c("&aGelanggang siap! Taip /galah join, kemudian /galah start."));
@@ -210,6 +211,31 @@ public final class CourtBuilder {
             set(1, 1, z, Material.FLOWERING_AZALEA);
             set(42, 1, z, Material.FLOWERING_AZALEA);
         }
+    }
+
+    /** Swaps kampung blocks for End blocks, keeping facing and other states. */
+    private BlockData endTheme(BlockData data) {
+        String full = data.getAsString();
+        int cut = full.indexOf('[');
+        String name = cut < 0 ? full : full.substring(0, cut);
+        String states = cut < 0 ? "" : full.substring(cut);
+        String swap = switch (name.replace("minecraft:", "")) {
+            case "packed_mud" -> "black_concrete";
+            case "coarse_dirt" -> "obsidian";
+            case "rooted_dirt" -> "crying_obsidian";
+            case "grass_block", "dirt" -> "end_stone";
+            case "stripped_oak_log", "stripped_spruce_log" -> "purpur_pillar";
+            case "spruce_stairs", "dark_oak_stairs" -> "purpur_stairs";
+            case "dark_oak_slab" -> "purpur_slab";
+            case "spruce_planks" -> "purpur_block";
+            case "lantern" -> "soul_lantern";
+            case "flowering_azalea" -> "end_rod";
+            case "bamboo" -> "obsidian";
+            default -> null;
+        };
+        if (swap == null) return data;
+        boolean dropStates = swap.equals("end_stone") || swap.equals("obsidian") || swap.equals("end_rod");
+        return Bukkit.createBlockData("minecraft:" + swap + (dropStates ? "" : states));
     }
 
     private void chalk(int x, int z) { set(x, 0, z, Material.WHITE_CONCRETE); }
