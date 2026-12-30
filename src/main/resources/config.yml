@@ -1,0 +1,16 @@
+match:
+  rounds: 3                # number of rounds (1 or more)
+  round-seconds: 180
+  overtime-seconds: 60
+  min-team-size: 3         # set to 1 for solo testing
+  max-team-size: 4
+  final-round-mode: TRAILING_ATTACKS   # or CAPTAIN_VOTE
+tagging:
+  proximity: 0.8
+  hit-range: 2.2
+anti-stall:
+  seconds: 25
+  final-round-seconds: 20
+builder:
+  blocks-per-tick: 600
+# 'arena' is written automatically by /galah buildmap

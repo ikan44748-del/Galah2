@@ -1,0 +1,12 @@
+name: GalahPanjang
+version: 1.0.0
+main: my.kampung.galah.GalahPanjang
+api-version: '1.20'
+description: Permainan Galah Panjang tradisional Malaysia
+commands:
+  galah:
+    description: Arahan Galah Panjang
+    usage: /galah <join|leave|team|buildmap|undomap|setlobby|start|stop|nextround|menu>
+permissions:
+  galah.admin:
+    default: op
